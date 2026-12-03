@@ -1,0 +1,23 @@
+def generate_anchors(feature_size: int, image_size: float, scales: list[float], aspect_ratios: list[float]) -> list[list[float]]:
+    """
+    Returns a list of [x1, y1, x2, y2] anchor boxes.
+    """
+    stride = image_size / feature_size
+    anchors = []
+
+    for i in range(feature_size):          # rows
+        for j in range(feature_size):      # columns
+            cx = (j + 0.5) * stride
+            cy = (i + 0.5) * stride
+            for s in scales:
+                for r in aspect_ratios:
+                    w = s * math.sqrt(r)
+                    h = s / math.sqrt(r)
+                    anchors.append([
+                        cx - w / 2,
+                        cy - h / 2,
+                        cx + w / 2,
+                        cy + h / 2,
+                    ])
+
+    return anchors
